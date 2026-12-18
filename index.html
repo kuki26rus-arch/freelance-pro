@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удалённый доход с нуля | Наталья Куратор</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: radial-gradient(circle at center, #0e352c 0%, #061814 100%);
+            background-attachment: fixed;
+            margin: 0;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .card-hover { transition: all 0.4s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.4); }
+        
+        .btn-pulse { animation: pulse 2.5s infinite; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.4); }
+            50% { box-shadow: 0 0 0 18px rgba(234, 179, 8, 0); }
+        }
+
+        .fade-in { opacity: 0; transform: translateY(35px); transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .gold-border {
+            border: 2px solid rgba(234, 179, 8, 0.3);
+            box-shadow: 0 0 40px rgba(234, 179, 8, 0.15);
+        }
+
+        .gold-plaque {
+            background: linear-gradient(135deg, #fde047 0%, #eab308 50%, #b45309 100%);
+            color: #061814;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(234, 179, 8, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+        }
+
+        #starsCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        section, footer { 
+            position: relative; 
+            z-index: 10; 
+        }
+
+        /* FAQ Accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-item.active .faq-content {
+            max-height: 200px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Floating Button */
+        .floating-tg {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #eab308, #fde047);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(234, 179, 8, 0.4);
+            transition: all 0.3s ease;
+        }
+        .floating-tg:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Золотые искры через Canvas -->
+    <canvas id="starsCanvas"></canvas>
+
+    <section class="min-h-screen flex items-center relative overflow-hidden">
+        <div class="container mx-auto px-6 py-12 md:py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+                <div class="text-white order-2 lg:order-1">
+                    <div class="gold-plaque fade-in">
+                        🎄 Новогодний поток
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-7">
+                        Помогаю выйти на удалённый доход <span class="text-yellow-400">с нуля без опыта</span>
+                    </h1>
+                    <p class="text-xl text-white/90 mb-9 max-w-lg leading-relaxed">
+                        Без вложений, без звонков, без необходимости бросать найм. Уже более 500 человек получили первые доходы вместе со мной.
+                    </p>
+                    <a href="https://lcvr.net/nK3p" target="_blank" class="btn-pulse inline-block bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-gray-900 font-semibold px-10 py-4.5 rounded-xl text-lg transition-all shadow-lg">
+                        🎁 Забрать бесплатный урок в боте
+                    </a>
+                    
+                    <div class="flex flex-wrap gap-6 md:gap-8 mt-12">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-yellow-400">500+</div>
+                            <div class="text-white/80 text-sm mt-1">довольных учеников</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-yellow-400">от 15к₽</div>
+                            <div class="text-white/80 text-sm mt-1">первый доход</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-yellow-400">24/7</div>
+                            <div class="text-white/80 text-sm mt-1">поддержка</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center lg:justify-end order-1 lg:order-2">
+                    <div class="w-full max-w-[340px] md:max-w-[400px] lg:max-w-[440px] rounded-[32px] shadow-2xl overflow-hidden gold-border p-2 flex items-center justify-center bg-white/5 backdrop-blur-sm">
+                        <img src="photo_2026-12-18_17-37-06.jpg" alt="Наталья" class="w-full h-auto object-contain rounded-[28px] shadow-inner">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок «Обо мне» -->
+    <section class="py-20 bg-transparent relative">
+        <div class="container mx-auto px-6">
+            <div class="glass-card p-8 md:p-12 rounded-[32px] fade-in max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 text-yellow-400">Привет! Меня зовут Наталья.</h2>
+                <div class="space-y-6 text-lg md:text-xl text-white/90 leading-relaxed">
+                    <p>Со мной можно на «ты»😉</p>
+                    <p>Я с открытой душой помогаю женщинам🫂 Обучаю удаленному заработку с телефона с полного нуля. Помогаю начинающим фрилансерам даже в кризис получать прибыль.</p>
+                    <p>С четвертого месяца своей работы я зарабатываю <span class="text-yellow-400 font-bold text-2xl">от миллиона</span>💰</p>
+                    <p>Сейчас мой доход составляет <span class="text-yellow-400 font-bold text-2xl underline decoration-yellow-400/30">5.500.000₽ ЕЖЕМЕСЯЧНО</span>💸</p>
+                    <p>Также я самый востребованный обучающий специалист благодаря тому, что мои ученицы выходят на самые высокие доходы💪🏼</p>
+                    <p class="text-2xl font-bold text-yellow-400 mt-8 pt-6 border-t border-white/10">🤗 Забирай готовое обучение и клиентов, уже ждущих тебя!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок «Отзывы» -->
+    <section class="py-20 bg-transparent relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Результаты моих учениц</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Карточка 1 -->
+                <div class="glass-card p-6 rounded-2xl card-hover fade-in">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold text-xl">Е</div>
+                        <div>
+                            <div class="font-bold text-lg">Елена Р.</div>
+                            <div class="text-yellow-400 text-sm font-semibold">+6.100₽ за день</div>
+                        </div>
+                    </div>
+                    <p class="text-white/80 text-sm leading-relaxed mb-6 italic">«За мои услуги по дизайну сообщества ВК и Нейро-Видео. Хоть и выходной, но успеваю поработать 💙»</p>
+                    <img src="photo_2026-12-18_16-39-47.jpg" alt="Отзыв Елены" class="w-full h-auto object-contain rounded-xl border border-white/10">
+                </div>
+                <!-- Карточка 2 -->
+                <div class="glass-card p-6 rounded-2xl card-hover fade-in">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold text-xl">М</div>
+                        <div>
+                            <div class="font-bold text-lg">Мария И.</div>
+                            <div class="text-yellow-400 text-sm font-semibold">+4.500₽ сегодня</div>
+                        </div>
+                    </div>
+                    <p class="text-white/80 text-sm leading-relaxed mb-6 italic">«Услуги дизайна. Даже в воскресенье карта в плюсе, спасибо проекту за такие возможности! 🔥»</p>
+                    <img src="photo_2026-12-18_16-39-45.jpg" alt="Отзыв Марии" class="w-full h-auto object-contain rounded-xl border border-white/10">
+                </div>
+                <!-- Карточка 3 -->
+                <div class="glass-card p-6 rounded-2xl card-hover fade-in">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold text-xl">К</div>
+                        <div>
+                            <div class="font-bold text-lg">Кристина Р.</div>
+                            <div class="text-yellow-400 text-sm font-semibold">510.230₽ за месяц</div>
+                        </div>
+                    </div>
+                    <p class="text-white/80 text-sm leading-relaxed mb-6 italic">«Несколько месяцев назад и подумать не могла, что студентке можно зарабатывать вот так удаленно...»</p>
+                    <img src="photo_2026-12-18_16-39-49.jpg" alt="Результат Кристины" class="w-full h-auto object-contain rounded-xl border border-white/10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. Блок «Почему мне доверяют сотни учениц» -->
+    <section class="py-20 bg-transparent">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Почему мне доверяют сотни учениц</h2>
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="glass-card p-8 rounded-2xl card-hover fade-in">
+                    <div class="text-4xl font-bold text-yellow-400 mb-4">С 0 до 35 🍋</div>
+                    <p class="text-white/80">Заработала за год на удалёнке, начав с абсолютного нуля в декрете.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl card-hover fade-in">
+                    <div class="text-4xl font-bold text-yellow-400 mb-4">Магистр миллионов</div>
+                    <p class="text-white/80">Моя авторская система, которая превращает простые действия в стабильный доход.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl card-hover fade-in">
+                    <div class="text-4xl font-bold text-yellow-400 mb-4">С телефона</div>
+                    <p class="text-white/80">Работаю и обучаю без необходимости покупать дорогой ноутбук.</p>
+                </div>
+            </div>
+            <div class="max-w-4xl mx-auto glass-card p-10 rounded-3xl border-l-4 border-yellow-400 fade-in">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-400">Побег из ада во фриланс</h3>
+                <p class="text-lg text-white/90 leading-relaxed italic">
+                    «Я знаю, что такое считать копейки и бояться завтрашнего дня. Мой путь — это не просто про деньги, это про свободу. Я создала систему "Побег из ада", чтобы каждая женщина могла перестать зависеть от обстоятельств и начать жить так, как она мечтает.»
+                </p>
+                <p class="mt-4 font-semibold">— Наталья, основатель проекта</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Блок «Как проходит путь к доходу» -->
+    <section class="py-20 bg-transparent relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Как проходит путь к доходу</h2>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="relative glass-card p-10 rounded-2xl card-hover fade-in">
+                    <div class="absolute -top-6 -left-4 text-6xl font-black text-yellow-400/20">01</div>
+                    <h3 class="text-xl font-bold mb-4 text-yellow-400">Первый шаг</h3>
+                    <p class="text-white/80">Переходите в бесплатный бот и получаете вводный урок, где я по полочкам раскладываю суть работы.</p>
+                </div>
+                <div class="relative glass-card p-10 rounded-2xl card-hover fade-in">
+                    <div class="absolute -top-6 -left-4 text-6xl font-black text-yellow-400/20">02</div>
+                    <h3 class="text-xl font-bold mb-4 text-yellow-400">Выбор пути</h3>
+                    <p class="text-white/80">Выбираете подходящую профессию. Я даю личную поддержку и помогаю не совершить ошибок новичка.</p>
+                </div>
+                <div class="relative glass-card p-10 rounded-2xl card-hover fade-in">
+                    <div class="absolute -top-6 -left-4 text-6xl font-black text-yellow-400/20">03</div>
+                    <h3 class="text-xl font-bold mb-4 text-yellow-400">Результат</h3>
+                    <p class="text-white/80">Берете первые заказы прямо с телефона и выводите честно заработанные деньги на свою карту.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Блок «Частые вопросы» -->
+    <section class="py-20 bg-transparent">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Частые вопросы</h2>
+            <div class="space-y-4">
+                <div class="faq-item glass-card rounded-xl overflow-hidden fade-in">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold">А если нет опыта и компьютера?</span>
+                        <svg class="faq-icon w-6 h-6 text-yellow-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content">
+                        <div class="p-6 pt-0 text-white/70 border-t border-white/10">
+                            Это абсолютно не проблема! 90% моих учениц начинают с полного нуля. Всё обучение адаптировано для работы со смартфона. Вам понадобится только доступ в интернет и 2-3 часа свободного времени в день.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card rounded-xl overflow-hidden fade-in">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold">Это не пирамида и не ставки?</span>
+                        <svg class="faq-icon w-6 h-6 text-yellow-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content">
+                        <div class="p-6 pt-0 text-white/70 border-t border-white/10">
+                            Ни в коем случае. Мы занимаемся реальными интернет-профессиями: администрирование, дизайн, работа с текстами и маркетплейсами. Вы получаете деньги за выполненную работу от реальных заказчиков, а не за "привод друзей".
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card rounded-xl overflow-hidden fade-in">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold">А вдруг не получится?</span>
+                        <svg class="faq-icon w-6 h-6 text-yellow-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content">
+                        <div class="p-6 pt-0 text-white/70 border-t border-white/10">
+                            Я предоставляю пошаговые инструкции и личную поддержку. Если вы будете выполнять задания и следовать рекомендациям, результат неизбежен. Главное — ваше желание изменить свою жизнь.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Финальный блок связи -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-9 fade-in">Готова начать свой побег во фриланс?</h2>
+            <p class="text-xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed fade-in">
+                Сделай первый шаг к свободе прямо сейчас. Выбери любой удобный способ связи:
+            </p>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 fade-in">
+                <a href="https://lcvr.net/nK3p" target="_blank" class="w-full md:w-auto min-w-[240px] bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-gray-900 font-bold px-8 py-5 rounded-2xl text-lg transition-all shadow-xl hover:scale-105">
+                    🚀 Запустить чат-бот
+                </a>
+                <a href="https://t.me/pobeg_iz_ada_vo_freelans" target="_blank" class="w-full md:w-auto min-w-[240px] glass-card hover:bg-white/10 text-white font-bold px-8 py-5 rounded-2xl text-lg transition-all shadow-xl hover:scale-105 border-yellow-400/50">
+                    📢 Telegram-канал
+                </a>
+                <a href="https://t.me/NatashaNeVashaaa" target="_blank" class="w-full md:w-auto min-w-[240px] bg-white text-gray-900 font-bold px-8 py-5 rounded-2xl text-lg transition-all shadow-xl hover:scale-105">
+                    💬 Написать в личку
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Плавающая кнопка TG -->
+    <a href="https://t.me/NatashaNeVashaaa" target="_blank" class="floating-tg">
+        <svg class="w-8 h-8 text-gray-900" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.52-1.4.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.45-.42-1.39-.89.03-.24.36-.49.99-.74 3.87-1.68 6.45-2.79 7.74-3.32 3.68-1.53 4.44-1.8 4.94-1.81.11 0 .35.03.5.16.13.11.17.26.18.37.01.07.01.21 0 .33z"/>
+        </svg>
+    </a>
+
+    <footer class="py-12 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center text-white/40 text-sm">
+            <p>© 2026 Наталья | Побег из ада во фриланс</p>
+            <p class="mt-2 italic">Luxury Remote Education & Support</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Logic
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all items
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        (function() {
+            const canvas = document.getElementById('starsCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const colors = ['#fde047', '#eab308', '#fffbeb', '#fbbf24'];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            function Particle() {
+                this.init();
+            }
+
+            Particle.prototype.init = function() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedY = Math.random() * 1.2 + 0.5; // Чуть быстрее падение для эффекта "искр"
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.flicker = Math.random() * 0.03 + 0.01;
+                this.blur = Math.random() * 3;
+            };
+
+            Particle.prototype.update = function() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.opacity += this.flicker;
+
+                if (this.opacity > 1 || this.opacity < 0.2) {
+                    this.flicker = -this.flicker;
+                }
+
+                if (this.y > canvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                    this.speedY = Math.random() * 1.2 + 0.5;
+                }
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+            };
+
+            Particle.prototype.draw = function() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.opacity);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = this.blur + 2;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            };
+
+            function init() {
+                particles = [];
+                // Больше частиц для эффекта живого неба
+                const count = Math.min(350, Math.floor((canvas.width * canvas.height) / 4000));
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+                requestAnimationFrame(animate);
+            }
+
+            init();
+            animate();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        })();
+    </script>
+</body>
+</html>
